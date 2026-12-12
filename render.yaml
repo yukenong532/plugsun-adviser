@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: plugsun-adviser
+    runtime: python
+    plan: free
+    buildCommand: python -m pip --version
+    startCommand: python app.py
+    healthCheckPath: /api/status
+    envVars:
+      - key: PLUGSUN_OFFLINE
+        value: "1"

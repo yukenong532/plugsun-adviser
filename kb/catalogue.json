@@ -1,0 +1,25 @@
+{
+  "_note": "Demonstration catalogue and compliance register. Products, prices and listing status are invented for the prototype; they are not real offers.",
+  "kits": [
+    {"sku": "PS-GB-1P", "name": "PlugSun One (1 x 435 W panel, 400 W inverter)", "jurisdictions": ["GB"],
+     "panel_wp": 435, "ac_w": 400, "battery": false, "price": 329, "currency": "GBP"},
+    {"sku": "PS-GB-2P", "name": "PlugSun Duo (2 x 435 W panels, 800 W inverter)", "jurisdictions": ["GB"],
+     "panel_wp": 870, "ac_w": 800, "battery": false, "price": 549, "currency": "GBP"},
+    {"sku": "PS-GB-2P-BAT", "name": "PlugSun Duo Store (2 panels, 800 W inverter, 1.6 kWh battery)", "jurisdictions": ["GB"],
+     "panel_wp": 870, "ac_w": 800, "battery": true, "price": 1099, "currency": "GBP"},
+    {"sku": "PS-GB-2P-X", "name": "Unlisted import kit (2 panels, 800 W inverter)", "jurisdictions": ["GB"],
+     "panel_wp": 870, "ac_w": 800, "battery": false, "price": 399, "currency": "GBP"},
+    {"sku": "PS-US-2P", "name": "PlugSun Duo US (2 x 435 W panels, 800 W inverter, 120 V)", "jurisdictions": ["CA", "UT"],
+     "panel_wp": 870, "ac_w": 800, "battery": false, "price": 749, "currency": "USD"},
+    {"sku": "PS-US-3P", "name": "PlugSun Trio US (3 x 435 W panels, 1,200 W inverter, 120 V)", "jurisdictions": ["CA", "UT"],
+     "panel_wp": 1305, "ac_w": 1200, "battery": false, "price": 999, "currency": "USD"},
+    {"sku": "PS-DE-2P", "name": "PlugSun Duo DE (2 x 435 W panels, 800 VA inverter)", "jurisdictions": ["DE"],
+     "panel_wp": 870, "ac_w": 800, "battery": false, "price": 399, "currency": "EUR"}
+  ],
+  "register": {
+    "GB": ["PS-GB-1P", "PS-GB-2P"],
+    "CA": ["PS-US-2P", "PS-US-3P"],
+    "UT": ["PS-US-2P", "PS-US-3P"],
+    "DE": ["PS-DE-2P"]
+  }
+}

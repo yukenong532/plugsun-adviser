@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PlugSun Adviser (prototype)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f4f6f3; color: #1d2a22; }
+  header { background: #14532d; color: #fff; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 20px; } header p { margin: 2px 0 0; opacity: .85; font-size: 13px; }
+  main { max-width: 980px; margin: 20px auto; padding: 0 16px; }
+  .card { background: #fff; border: 1px solid #dfe5dd; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+  textarea { width: 100%; box-sizing: border-box; height: 70px; font: inherit; padding: 8px; border: 1px solid #b9c4b8; border-radius: 6px; }
+  button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid #14532d; background: #14532d; color: #fff; cursor: pointer; }
+  button.ex { background: #fff; color: #14532d; font-size: 13px; margin: 4px 4px 0 0; padding: 4px 9px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .row label { font-size: 13px; } input, select { font: inherit; padding: 4px 6px; }
+  .verdict { font-weight: 600; font-size: 17px; padding: 8px 12px; border-radius: 6px; display: inline-block; }
+  .allowed { background: #dcfce7; } .conditional { background: #fef9c3; } .not_allowed { background: #fee2e2; } .cannot_determine { background: #e5e7eb; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border: 1px solid #dfe5dd; padding: 5px 8px; text-align: left; }
+  th { background: #eef3ec; } .cite { color: #4b5d50; font-size: 12.5px; } .tag { font-size: 11px; padding: 1px 6px; border-radius: 9px; background: #e5e7eb; }
+  pre { white-space: pre-wrap; background: #f7f8f6; padding: 10px; border-radius: 6px; font-size: 13px; }
+  h3 { margin: 14px 0 6px; font-size: 15px; } .muted { color: #5b6b60; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PlugSun Adviser</h1>
+  <p>You are talking to an AI system. Answers cite official rules; figures are estimates, not guarantees. Products and prices shown are demonstration data. <span id="status"></span></p>
+</header>
+<main>
+  <div class="card">
+    <textarea id="q" placeholder="Describe your home, e.g. I rent a flat in London with a west-facing balcony. Is a solar kit worth it?"></textarea>
+    <div id="examples"></div>
+    <div class="row">
+      <label>Date for the legal check <input type="date" id="date"></label>
+      <label>Electricity price per kWh <input id="tariff" size="5" placeholder="e.g. 0.27"></label>
+      <label>Home in daytime <select id="daytime"><option value="">not stated</option><option value="home">yes</option><option value="away">no</option></select></label>
+      <button onclick="ask()">Ask</button>
+      <button class="ex" onclick="watch()">Seller view: regulation watch</button>
+    </div>
+  </div>
+  <div id="out"></div>
+</main>
+<script>
+const EX = [
+  "I rent a flat in London with a west-facing balcony. Is a solar kit worth it?",
+  "We own a house in Manchester and want panels in the garden facing south. We work from home.",
+  "I'm a tenant in Los Angeles with a south-facing balcony. Can I plug in a solar kit?",
+  "Can I use a plug-in kit with a battery in Bristol?",
+  "North-facing balcony, rented flat in London, nobody is home during the day.",
+  "Can I cut off the plug and hardwire the kit into my consumer unit?"
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+$("date").value = new Date().toISOString().slice(0, 10);
+EX.forEach(e => { const b = document.createElement("button"); b.className = "ex"; b.textContent = e; b.onclick = () => { $("q").value = e; ask(); }; $("examples").appendChild(b); });
+fetch("/api/status").then(r => r.json()).then(s => $("status").textContent = "Back-end: " + (s.llm ? "LLM + rules" : "rules") + (s.offline ? ", cached sunshine data." : ", live sunshine data."));
+
+async function ask() {
+  $("out").innerHTML = '<div class="card muted">Working…</div>';
+  const facts = {};
+  if ($("tariff").value) facts.tariff = parseFloat($("tariff").value);
+  if ($("daytime").value) facts.daytime = $("daytime").value;
+  const r = await (await fetch("/api/advise", {method: "POST", body: JSON.stringify({text: $("q").value, facts, date: $("date").value})})).json();
+  const e = r.eligibility, cur = r.currency || "";
+  let h = `<div class="card"><span class="verdict ${e.verdict}">${esc(r.refused ? "Request declined" : e.verdict.replace("_", " ").toUpperCase())}</span>`;
+  if (e.power_limit_w) h += ` <span class="muted">Power limit: ${e.power_limit_w} W</span>`;
+  if (r.summary) h += `<p>${esc(r.summary)}</p>`;
+  if (r.refused) h += `<p>${esc(r.answer)}</p>`;
+  if (e.conditions.length) h += "<h3>Rules that apply</h3><ul>" + e.conditions.map(c =>
+    `<li>${esc(c.text)}<br><span class="cite">${esc(c.source)} · <b>${esc(c.provision)}</b> · ${esc(c.publisher)} · in force ${esc(c.effective)} · <a href="${esc(c.url)}" target="_blank">official text</a></span></li>`).join("") + "</ul>";
+  e.notes.forEach(n => h += `<p>${esc(n)}</p>`);
+  if (r.kits && r.kits.options.length) {
+    const y = r.estimate;
+    h += `<h3>Estimate for ${esc(y.place)} <span class="muted">(${esc(y.provenance)})</span></h3><table><tr><th>Kit</th><th>Price</th><th>Generation</th><th>Used at home</th><th>Saving / year</th><th>Payback</th></tr>` +
+      r.kits.options.map(o => `<tr><td>${esc(o.name)}</td><td>${cur}${o.price}</td><td>${o.yield_kwh} kWh</td><td>${o.used_kwh} kWh</td><td>${cur}${o.annual_saving}</td><td>${o.payback_years ? o.payback_years + " years" : "–"}</td></tr>`).join("") + "</table>";
+    h += `<p><b>Advice: ${esc(r.kits.advice.replace("_", " "))}.</b></p><ul class="muted">` + y.assumptions.map(a => `<li>${esc(a)}</li>`).join("") + "</ul>";
+    if (r.kits.excluded.length) h += '<p class="muted">Not offered: ' + r.kits.excluded.map(x => `${esc(x.sku)} (${esc(x.reason)})`).join("; ") + "</p>";
+  }
+  if (r.paperwork) {
+    h += "<h3>What to prepare</h3><ul>" + r.paperwork.checklist.map(c => `<li>${esc(c)}</li>`).join("") + "</ul>";
+    if (r.paperwork.landlord_letter) h += "<h3>Draft letter to your landlord</h3><pre>" + esc(r.paperwork.landlord_letter) + "</pre>";
+  }
+  h += "</div><div class='card'><h3>How the agents worked</h3><table><tr><th>Agent</th><th>Action</th><th>Result</th></tr>" +
+    r.trace.map(t => `<tr><td>${esc(t.agent)}</td><td>${esc(t.action)}</td><td>${esc(typeof t.output === "string" ? t.output : JSON.stringify(t.output))}</td></tr>`).join("") +
+    `</table><p class="muted">Validation: ${r.validation.unsupported_claims} unsupported claims.</p></div>`;
+  $("out").innerHTML = h;
+}
+
+async function watch() {
+  const w = await (await fetch("/api/watch?date=" + $("date").value)).json();
+  $("out").innerHTML = `<div class="card"><h3>Regulation Watch Agent, ${esc(w.today)}</h3><table><tr><th>Jurisdiction</th><th>Event</th><th>Date</th><th>In days</th><th>Affected products</th></tr>` +
+    w.events.map(e => `<tr><td>${esc(e.jurisdiction)}</td><td>${esc(e.event)}</td><td>${esc(e.date)}</td><td>${e.days}</td><td>${esc(e.affected_skus.join(", "))}</td></tr>`).join("") +
+    `</table><p class="muted">Knowledge base compared with official texts on ${esc(w.kb_verified_on)}. Read through a search index, to re-read in a browser: ${esc(w.sources_to_reread_in_browser.join(", "))}</p></div>`;
+}
+</script>
+</body>
+</html>

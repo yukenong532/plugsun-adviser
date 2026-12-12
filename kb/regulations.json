@@ -1,0 +1,128 @@
+{
+  "_note": "Regulation knowledge base of the PlugSun prototype. Every condition was compared with the official text on 2026-12-12 and carries the provision it rests on. 'access' records how the official text was read: 'download' = fetched from the official site and read in full; 'index' = the official page refused automated download, so the provision was read from the official page's text as returned by a search index and should be re-read in a browser before commercial use.",
+  "verified_on": "2026-12-12",
+  "sources": {
+    "GB_SI_2026_848": {
+      "title": "The Plugs and Sockets etc. (Safety) Regulations 1994 and Electricity Safety, Quality and Continuity Regulations 2002 (Amendment) Regulations 2026, SI 2026/848",
+      "publisher": "UK Statutory Instruments (legislation.gov.uk)", "effective": "2026-08-27", "access": "index",
+      "url": "https://www.legislation.gov.uk/uksi/2026/848/made"
+    },
+    "GB_DESNZ_SPEC": {
+      "title": "Plug-in Solar Device Interim Product Specification, Version 2.0",
+      "publisher": "Department for Energy Security and Net Zero", "effective": "2026-07-16", "access": "download",
+      "url": "https://assets.publishing.service.gov.uk/media/6a60a03c47af652afa0c89f5/plug-in-solar-final-_interim-product-specification.pdf"
+    },
+    "GB_DESNZ_PRESS": {
+      "title": "Households can save as plug-in solar panels come to market (press release)",
+      "publisher": "Department for Energy Security and Net Zero", "effective": "2026-08-26", "access": "download",
+      "url": "https://www.gov.uk/government/news/households-can-save-as-plug-in-solar-panels-come-to-market"
+    },
+    "CA_PUC_8530": {
+      "title": "California Public Utilities Code, sections 8530 to 8532, added by Senate Bill No. 868 (Statutes of 2026, Chapter 985)",
+      "publisher": "California Legislature (leginfo.legislature.ca.gov)", "effective": "2027-01-01", "access": "index",
+      "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB868"
+    },
+    "UT_CODE_54_15": {
+      "title": "Utah Code, sections 54-15-102(13) and 54-15-601, enacted by H.B. 340 (2025 General Session, Chapter 250)",
+      "publisher": "Utah State Legislature (le.utah.gov)", "effective": "2025-05-07", "access": "index",
+      "url": "https://le.utah.gov/xcode/Title54/Chapter15/54-15-S601.html"
+    },
+    "DE_EEG_8": {
+      "title": "Erneuerbare-Energien-Gesetz (EEG 2023), section 8 paragraph 5a, inserted by the Act of 8 May 2024 (BGBl. 2024 I Nr. 151)",
+      "publisher": "Bundesministerium der Justiz (gesetze-im-internet.de)", "effective": "2024-05-16", "access": "download",
+      "url": "https://www.gesetze-im-internet.de/eeg_2014/__8.html"
+    },
+    "DE_MASTRV_5": {
+      "title": "Marktstammdatenregisterverordnung (MaStRV), section 5 paragraphs 1 and 5",
+      "publisher": "Bundesministerium der Justiz (gesetze-im-internet.de)", "effective": "2024-05-16", "access": "download",
+      "url": "https://www.gesetze-im-internet.de/mastrv/__5.html"
+    }
+  },
+  "rules": [
+    {
+      "jurisdiction": "GB", "name": "Great Britain (England, Wales and Scotland)",
+      "effective": "2026-08-27", "sunset": null, "review_date": "2027-02-27",
+      "power_limit_w": 800, "battery_allowed": false, "currency": "GBP", "default_tariff": 0.27,
+      "conditions": [
+        {"id": "gb_limit", "applies": "all", "source": "GB_SI_2026_848", "evidence": "primary",
+         "provision": "reg. 3(2), definition of 'plug-in microgenerator' inserted in ESQCR 2002 reg. 1(5); Specification s. 4.1 (800 VA, 3.5 A, panels up to 2,000 W DC)",
+         "text": "The device may have a maximum rated AC output of 800 W and connects through a standard plug and socket."},
+        {"id": "gb_solar_only", "applies": "all", "source": "GB_SI_2026_848", "evidence": "primary",
+         "provision": "reg. 3(2), definition limb (e); Specification s. 1 (scope excludes plug-in solar devices integrated with battery systems)",
+         "text": "Only solar-only devices are covered; a kit designed to store energy in a battery is outside the rule."},
+        {"id": "gb_listed", "applies": "all", "source": "GB_SI_2026_848", "evidence": "primary",
+         "provision": "reg. 3(3), substituting ESQCR 2002 reg. 22(1)(c): a plug-in microgenerator must comply with the Interim Product Specification; Specification s. 7 (manufacturer registers the device on the ENA Type Test Register)",
+         "text": "The kit must comply with the Plug-in Solar Device Interim Product Specification; buy only a kit that its manufacturer has registered as compliant on the ENA Type Test Register."},
+        {"id": "gb_one_device", "applies": "all", "source": "GB_DESNZ_SPEC", "evidence": "primary",
+         "provision": "s. 1 Scope and note (Engineering Recommendation G98 Issue 2 Amendment 1 2026: one device per household)",
+         "text": "Only one plug-in solar device may be used per household under current network connection requirements."},
+        {"id": "gb_direct_socket", "applies": "all", "source": "GB_DESNZ_SPEC", "evidence": "primary",
+         "provision": "s. 6.2.3 and s. 8 (marking and instructions)",
+         "text": "The kit must be plugged directly into a fixed socket; extension cables, multi-way adaptors, RCD adaptors and travel adaptors are not permitted."},
+        {"id": "gb_register", "applies": "all", "source": "GB_DESNZ_SPEC", "evidence": "primary",
+         "provision": "s. 8 (instructions: notification to the distribution network operator about connection and disconnection is mandatory)",
+         "text": "You must notify your distribution network operator when you connect the device and when you remove it."},
+        {"id": "gb_consent", "applies": "tenant_or_flat", "source": "GB_DESNZ_PRESS", "evidence": "primary",
+         "provision": "press release of 26 August 2026; also Specification s. 8 (users are responsible for obtaining permissions, planning permission and listed building consent)",
+         "text": "You may need permission from your landlord, building owner or freeholder, and in some cases planning permission or listed building consent."}
+      ],
+      "paperwork": ["Check that the kit model is registered as compliant on the ENA Type Test Register",
+                    "Notification to the distribution network operator of connection (and later of removal)",
+                    "Written permission from landlord or freeholder (tenants and flats)"]
+    },
+    {
+      "jurisdiction": "CA", "name": "California, United States",
+      "effective": "2027-01-01", "sunset": "2030-01-01", "review_date": "2027-01-15",
+      "power_limit_w": 1200, "battery_allowed": null, "currency": "USD", "default_tariff": 0.30,
+      "conditions": [
+        {"id": "ca_limit", "applies": "all", "source": "CA_PUC_8530", "evidence": "primary",
+         "provision": "s. 8530(c)(1) to (3)",
+         "text": "All portable solar devices in one dwelling may have a combined AC output of no more than 1,200 W, must connect through a receptacle and must be intended to offset your own consumption."},
+        {"id": "ca_cert", "applies": "all", "source": "CA_PUC_8530", "evidence": "primary",
+         "provision": "s. 8530(c)(4) to (6)",
+         "text": "The device must meet the National Electrical Code and the California Electrical Code, be certified as a plug-in photovoltaic system by Underwriters Laboratories or an equivalent laboratory, and have a certified feature that prevents backfeeding during a power outage."},
+        {"id": "ca_exempt", "applies": "all", "source": "CA_PUC_8530", "evidence": "primary",
+         "provision": "s. 8531(a) and (b)",
+         "text": "A qualifying device is exempt from all interconnection requirements; the utility may not require its approval, a fee or additional equipment."},
+        {"id": "ca_notify", "applies": "all", "source": "CA_PUC_8530", "evidence": "primary",
+         "provision": "s. 8531(c)",
+         "text": "The utility may require you to notify it, through a simple online form, of the address, make, model and size of the device."},
+        {"id": "ca_sunset", "applies": "all", "source": "CA_PUC_8530", "evidence": "primary",
+         "provision": "s. 8531(e)",
+         "text": "These exemptions remain in effect only until 1 January 2030."}
+      ],
+      "paperwork": ["Certification label of the device (UL or equivalent)", "Online notification to the electric utility: address, make, model, size"]
+    },
+    {
+      "jurisdiction": "UT", "name": "Utah, United States",
+      "effective": "2025-05-07", "sunset": null, "review_date": "2027-03-01",
+      "power_limit_w": 1200, "battery_allowed": null, "currency": "USD", "default_tariff": 0.12,
+      "conditions": [
+        {"id": "ut_limit", "applies": "all", "source": "UT_CODE_54_15", "evidence": "primary",
+         "provision": "s. 54-15-102(13)(a) to (c)",
+         "text": "A portable solar device may have a maximum power output of 1,200 W and connects through a standard 120-volt outlet."},
+        {"id": "ut_cert", "applies": "all", "source": "UT_CODE_54_15", "evidence": "primary",
+         "provision": "s. 54-15-102(13)(d) and (e); s. 54-15-601(2)",
+         "text": "The device must meet the National Electrical Code, be certified by Underwriters Laboratories or an equivalent laboratory, and include a feature that stops it energising the building during a power outage."},
+        {"id": "ut_exempt", "applies": "all", "source": "UT_CODE_54_15", "evidence": "primary",
+         "provision": "s. 54-15-601(1) and (3)",
+         "text": "A qualifying device is exempt from interconnection requirements; the utility may not require its approval, a fee or additional equipment."}
+      ],
+      "paperwork": ["Certification label of the device (UL or equivalent)"]
+    },
+    {
+      "jurisdiction": "DE", "name": "Germany",
+      "effective": "2024-05-16", "sunset": null, "review_date": "2027-03-01",
+      "power_limit_w": 800, "battery_allowed": null, "currency": "EUR", "default_tariff": 0.35,
+      "conditions": [
+        {"id": "de_limit", "applies": "all", "source": "DE_EEG_8", "evidence": "primary",
+         "provision": "s. 8(5a) sentence 1",
+         "text": "One or more plug-in solar devices with a total inverter output of up to 800 VA and total installed panel capacity of up to 2 kW may be connected behind the household's own meter."},
+        {"id": "de_register", "applies": "all", "source": "DE_MASTRV_5", "evidence": "primary",
+         "provision": "MaStRV s. 5(1) and (5); EEG s. 8(5a) sentence 2 (no additional notification to the grid operator may be required)",
+         "text": "The device must be registered in the Marktstammdatenregister within one month of commissioning; no additional notification to the grid operator may be required."}
+      ],
+      "paperwork": ["Registration in the Marktstammdatenregister within one month of commissioning"]
+    }
+  ]
+}
