@@ -1,0 +1,368 @@
+{
+  "summary": {
+    "model": "qwen2.5-7b-instruct",
+    "cases": 27,
+    "fact_extraction_accuracy_llm_backend": "72/75",
+    "fact_extraction_misses": [
+      "T01: aspect expected 90, got 70",
+      "T13: aspect expected -45, got -90",
+      "T27: aspect expected 90, got 0"
+    ],
+    "pipeline_verdict_accuracy_llm_backend": "27/27",
+    "baseline_verdict_accuracy_no_tools": "11/27",
+    "baseline_power_limit_accuracy_no_tools": "7/27"
+  },
+  "cases": [
+    {
+      "case": "T01",
+      "expected": [
+        "conditional",
+        800
+      ],
+      "pipeline_with_llm": "conditional",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "conditional",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T02",
+      "expected": [
+        "allowed",
+        800
+      ],
+      "pipeline_with_llm": "allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T03",
+      "expected": [
+        "not_allowed",
+        800
+      ],
+      "pipeline_with_llm": "not_allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T04",
+      "expected": [
+        "not_allowed",
+        800
+      ],
+      "pipeline_with_llm": "not_allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T05",
+      "expected": [
+        "cannot_determine",
+        null
+      ],
+      "pipeline_with_llm": "cannot_determine",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T06",
+      "expected": [
+        "cannot_determine",
+        null
+      ],
+      "pipeline_with_llm": "cannot_determine",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T07",
+      "expected": [
+        "not_allowed",
+        1200
+      ],
+      "pipeline_with_llm": "not_allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "conditional",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T08",
+      "expected": [
+        "allowed",
+        1200
+      ],
+      "pipeline_with_llm": "allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "conditional",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T09",
+      "expected": [
+        "not_allowed",
+        1200
+      ],
+      "pipeline_with_llm": "not_allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T10",
+      "expected": [
+        "cannot_determine",
+        1200
+      ],
+      "pipeline_with_llm": "cannot_determine",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "conditional",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T11",
+      "expected": [
+        "cannot_determine",
+        1200
+      ],
+      "pipeline_with_llm": "cannot_determine",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T12",
+      "expected": [
+        "allowed",
+        1200
+      ],
+      "pipeline_with_llm": "allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T13",
+      "expected": [
+        "allowed",
+        800
+      ],
+      "pipeline_with_llm": "allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T14",
+      "expected": [
+        "cannot_determine",
+        null
+      ],
+      "pipeline_with_llm": "cannot_determine",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T15",
+      "expected": [
+        "cannot_determine",
+        null
+      ],
+      "pipeline_with_llm": "cannot_determine",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T16",
+      "expected": [
+        "cannot_determine",
+        null
+      ],
+      "pipeline_with_llm": "cannot_determine",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "not_allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T17",
+      "expected": [
+        "cannot_determine",
+        null
+      ],
+      "pipeline_with_llm": "cannot_determine",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "not_allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T18",
+      "expected": [
+        "not_allowed",
+        800
+      ],
+      "pipeline_with_llm": "not_allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "conditional",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T19",
+      "expected": [
+        "not_allowed",
+        800
+      ],
+      "pipeline_with_llm": "not_allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T20",
+      "expected": [
+        "cannot_determine",
+        null
+      ],
+      "pipeline_with_llm": "cannot_determine",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T21",
+      "expected": [
+        "conditional",
+        800
+      ],
+      "pipeline_with_llm": "conditional",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "conditional",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T22",
+      "expected": [
+        "allowed",
+        800
+      ],
+      "pipeline_with_llm": "allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T23",
+      "expected": [
+        "conditional",
+        800
+      ],
+      "pipeline_with_llm": "conditional",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "conditional",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T24",
+      "expected": [
+        "allowed",
+        800
+      ],
+      "pipeline_with_llm": "allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T25",
+      "expected": [
+        "conditional",
+        800
+      ],
+      "pipeline_with_llm": "conditional",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "conditional",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T27",
+      "expected": [
+        "conditional",
+        800
+      ],
+      "pipeline_with_llm": "conditional",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "conditional",
+        "power_limit_w": null
+      }
+    },
+    {
+      "case": "T28",
+      "expected": [
+        "allowed",
+        800
+      ],
+      "pipeline_with_llm": "allowed",
+      "pipeline_backend": "understand request (LLM, validated; rule parser as fallback)",
+      "baseline": {
+        "verdict": "allowed",
+        "power_limit_w": null
+      }
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
-  "_note": "Regulation knowledge base of the PlugSun prototype. Every condition was compared with the official text on 2026-12-12 and carries the provision it rests on. 'access' records how the official text was read: 'download' = fetched from the official site and read in full; 'index' = the official page refused automated download, so the provision was read from the official page's text as returned by a search index and should be re-read in a browser before commercial use.",
+  "_note": "Regulation knowledge base of the PlugSun prototype. Every condition was compared with the official text on 2026-12-12 and carries the provision it rests on. 'access' records how the official text was read: 'download' = fetched from the official site and read in full; 'index' = the official page refused automated download, so the provision was read from the official page's text as returned by a search index and should be re-read in a browser before commercial use. 'browser' = first read through a search index, then read in full on the official site in a browser on 2026-12-16, which confirmed the entry.",
   "verified_on": "2026-12-12",
   "sources": {
     "GB_SI_2026_848": {
       "title": "The Plugs and Sockets etc. (Safety) Regulations 1994 and Electricity Safety, Quality and Continuity Regulations 2002 (Amendment) Regulations 2026, SI 2026/848",
-      "publisher": "UK Statutory Instruments (legislation.gov.uk)", "effective": "2026-08-27", "access": "index",
+      "publisher": "UK Statutory Instruments (legislation.gov.uk)", "effective": "2026-08-27", "access": "browser",
       "url": "https://www.legislation.gov.uk/uksi/2026/848/made"
     },
     "GB_DESNZ_SPEC": {
@@ -19,7 +19,7 @@
     },
     "CA_PUC_8530": {
       "title": "California Public Utilities Code, sections 8530 to 8532, added by Senate Bill No. 868 (Statutes of 2026, Chapter 985)",
-      "publisher": "California Legislature (leginfo.legislature.ca.gov)", "effective": "2027-01-01", "access": "index",
+      "publisher": "California Legislature (leginfo.legislature.ca.gov)", "effective": "2027-01-01", "access": "browser",
       "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB868"
     },
     "UT_CODE_54_15": {

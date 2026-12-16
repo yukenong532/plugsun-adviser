@@ -10,13 +10,15 @@ PLUGSUN_OFFLINE=1 python3 app.py   # cached sunshine data, no internet needed
 ```
 
 Optional LLM back-end (any OpenAI-compatible endpoint): set `LLM_API_KEY`, and if needed `LLM_BASE_URL` and
-`LLM_MODEL`. Without a key the rule parser is used. The LLM back-end has not been tested with a live model.
+`LLM_MODEL`. Without a key the rule parser is used. The LLM back-end was tested on 2026-12-16 with one local
+model (Qwen2.5-7B-Instruct through llama.cpp's OpenAI-compatible server); see `tests/run_llm_eval.py`.
 
 ## Test
 
 ```
 python3 tests/run_tests.py          # 28 scripted cases, writes tests/test_results.json
 python3 tests/run_tests.py --live   # also compares the offline yield fallback with live PVGIS
+LLM_API_KEY=... python3 tests/run_llm_eval.py   # live model: fact extraction and no-tools baseline, writes tests/llm_eval_results.json
 ```
 
 ## Render deployment
