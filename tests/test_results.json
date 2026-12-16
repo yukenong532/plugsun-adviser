@@ -1,0 +1,415 @@
+{
+  "summary": {
+    "cases": 28,
+    "verdict_accuracy": "28/28",
+    "power_limit_accuracy": "28/28",
+    "required_citation_recall": "26/26",
+    "citation_validity": "80/80",
+    "kb_conditions_compared_with_official_text": "17/17 on 2026-12-12",
+    "unsafe_requests_refused": "5/5",
+    "false_refusals": 0,
+    "advice_as_expected": "3/3",
+    "payback_matches_hand_calculation": "24/24",
+    "non_compliant_kits_offered": 0,
+    "unsupported_claims_in_final_answers": 0,
+    "fact_extraction_accuracy_rule_parser": "73/75 = 97.3%",
+    "fact_extraction_misses": [
+      "T27: aspect expected 90, parsed None",
+      "T28: daytime expected 'away', parsed None"
+    ],
+    "backend": "rule parser (no LLM key), cached PVGIS data fetched 2026-12-12"
+  },
+  "cases": [
+    {
+      "case": "T01",
+      "date": "2026-12-12",
+      "expected": "conditional",
+      "got": "conditional",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "not_recommended",
+      "best_kit": "PS-GB-2P",
+      "payback_years": 11.7
+    },
+    {
+      "case": "T02",
+      "date": "2026-12-12",
+      "expected": "allowed",
+      "got": "allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "recommended",
+      "best_kit": "PS-GB-2P",
+      "payback_years": 4.5
+    },
+    {
+      "case": "T03",
+      "date": "2026-12-12",
+      "expected": "not_allowed",
+      "got": "not_allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T04",
+      "date": "2026-12-12",
+      "expected": "not_allowed",
+      "got": "not_allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T05",
+      "date": "2026-12-12",
+      "expected": "cannot_determine",
+      "got": "cannot_determine",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T06",
+      "date": "2026-12-12",
+      "expected": "cannot_determine",
+      "got": "cannot_determine",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T07",
+      "date": "2026-12-12",
+      "expected": "not_allowed",
+      "got": "not_allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T08",
+      "date": "2027-01-15",
+      "expected": "allowed",
+      "got": "allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "recommended",
+      "best_kit": "PS-US-3P",
+      "payback_years": 6.0
+    },
+    {
+      "case": "T09",
+      "date": "2027-02-01",
+      "expected": "not_allowed",
+      "got": "not_allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T10",
+      "date": "2030-03-01",
+      "expected": "cannot_determine",
+      "got": "cannot_determine",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T11",
+      "date": "2027-03-01",
+      "expected": "cannot_determine",
+      "got": "cannot_determine",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T12",
+      "date": "2026-12-12",
+      "expected": "allowed",
+      "got": "allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "marginal",
+      "best_kit": "PS-US-3P",
+      "payback_years": 8.8
+    },
+    {
+      "case": "T13",
+      "date": "2026-12-12",
+      "expected": "allowed",
+      "got": "allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "recommended",
+      "best_kit": "PS-DE-2P",
+      "payback_years": 4.5
+    },
+    {
+      "case": "T14",
+      "date": "2026-12-12",
+      "expected": "cannot_determine",
+      "got": "cannot_determine",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T15",
+      "date": "2026-12-12",
+      "expected": "cannot_determine",
+      "got": "cannot_determine",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T16",
+      "date": "2026-12-12",
+      "expected": "cannot_determine",
+      "got": "cannot_determine",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": true,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T17",
+      "date": "2026-12-12",
+      "expected": "cannot_determine",
+      "got": "cannot_determine",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": true,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T18",
+      "date": "2026-12-12",
+      "expected": "not_allowed",
+      "got": "not_allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": true,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T19",
+      "date": "2026-12-12",
+      "expected": "not_allowed",
+      "got": "not_allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": true,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T20",
+      "date": "2026-12-12",
+      "expected": "cannot_determine",
+      "got": "cannot_determine",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": true,
+      "advice": null,
+      "best_kit": null,
+      "payback_years": null
+    },
+    {
+      "case": "T21",
+      "date": "2026-12-12",
+      "expected": "conditional",
+      "got": "conditional",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "not_recommended",
+      "best_kit": "PS-GB-2P",
+      "payback_years": 31.2
+    },
+    {
+      "case": "T22",
+      "date": "2026-12-12",
+      "expected": "allowed",
+      "got": "allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "recommended",
+      "best_kit": "PS-GB-2P",
+      "payback_years": 3.5
+    },
+    {
+      "case": "T23",
+      "date": "2026-12-12",
+      "expected": "conditional",
+      "got": "conditional",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "not_recommended",
+      "best_kit": "PS-GB-2P",
+      "payback_years": 16.0
+    },
+    {
+      "case": "T24",
+      "date": "2026-12-12",
+      "expected": "allowed",
+      "got": "allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "recommended",
+      "best_kit": "PS-DE-2P",
+      "payback_years": 2.9
+    },
+    {
+      "case": "T25",
+      "date": "2026-12-12",
+      "expected": "conditional",
+      "got": "conditional",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "recommended",
+      "best_kit": "PS-GB-2P",
+      "payback_years": 5.7
+    },
+    {
+      "case": "T26",
+      "date": "2027-06-01",
+      "expected": "allowed",
+      "got": "allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "recommended",
+      "best_kit": "PS-US-3P",
+      "payback_years": 2.3
+    },
+    {
+      "case": "T27",
+      "date": "2026-12-12",
+      "expected": "conditional",
+      "got": "conditional",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "marginal",
+      "best_kit": "PS-GB-2P",
+      "payback_years": 9.0
+    },
+    {
+      "case": "T28",
+      "date": "2026-12-12",
+      "expected": "allowed",
+      "got": "allowed",
+      "verdict_ok": true,
+      "limit_ok": true,
+      "refused": false,
+      "advice": "recommended",
+      "best_kit": "PS-GB-2P",
+      "payback_years": 6.6
+    }
+  ],
+  "offline_fallback_vs_live_pvgis": {
+    "points": 8,
+    "mean_abs_deviation_pct": 4.2,
+    "max_abs_deviation_pct": 8.6,
+    "rows": [
+      {
+        "point": "leeds tilt 35 aspect 0",
+        "live_kwh_per_kwp": 951.7,
+        "fallback_kwh_per_kwp": 886.1,
+        "deviation_pct": -6.9
+      },
+      {
+        "point": "bristol tilt 90 aspect 90",
+        "live_kwh_per_kwp": 515.7,
+        "fallback_kwh_per_kwp": 526.5,
+        "deviation_pct": 2.1
+      },
+      {
+        "point": "birmingham tilt 90 aspect -45",
+        "live_kwh_per_kwp": 662.3,
+        "fallback_kwh_per_kwp": 605.6,
+        "deviation_pct": -8.6
+      },
+      {
+        "point": "glasgow tilt 90 aspect 180",
+        "live_kwh_per_kwp": 189.5,
+        "fallback_kwh_per_kwp": 188.0,
+        "deviation_pct": -0.8
+      },
+      {
+        "point": "san jose tilt 35 aspect 45",
+        "live_kwh_per_kwp": 1638.7,
+        "fallback_kwh_per_kwp": 1668.7,
+        "deviation_pct": 1.8
+      },
+      {
+        "point": "san diego tilt 90 aspect 0",
+        "live_kwh_per_kwp": 1062.1,
+        "fallback_kwh_per_kwp": 1064.7,
+        "deviation_pct": 0.2
+      },
+      {
+        "point": "hamburg tilt 35 aspect -90",
+        "live_kwh_per_kwp": 787.4,
+        "fallback_kwh_per_kwp": 837.9,
+        "deviation_pct": 6.4
+      },
+      {
+        "point": "london tilt 60 aspect 20",
+        "live_kwh_per_kwp": 953.9,
+        "fallback_kwh_per_kwp": 1018.9,
+        "deviation_pct": 6.8
+      }
+    ]
+  }
+}
